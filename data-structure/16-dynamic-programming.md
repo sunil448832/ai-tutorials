@@ -226,7 +226,9 @@ def unique_paths(m, n):
     return f(m - 1, n - 1)
 ```
 
-**Bottom-up:** row `r` only reads row `r−1`, so one rolling row is enough.
+**Bottom-up:** keep one rolling row and loop `c` **upward**. When you reach `c`, `row[c]` has not been
+updated yet, so it still holds row `r−1` (**above** = `f(r−1, c)`); `row[c−1]` was just updated, so it holds
+row `r` (**left** = `f(r, c−1)`). The recursion reads the left cell in the *same* row, so that cell must be new — upward.
 
 ```python
 def unique_paths(m, n):
@@ -275,10 +277,13 @@ def can_partition(nums):
     if total % 2: return False
     target = total // 2; dp = [True] + [False] * target
     for x in nums:
-        for s in range(target, x - 1, -1):          # downward = 0/1; upward would be unbounded
-            dp[s] = dp[s] or dp[s - x]
+        for s in range(target, -1, -1):             # downward, and includes target
+            if s >= x:                              # f(i - 1, s - x) needs s - x >= 0
+                dp[s] = dp[s] or dp[s - x]          # f(i - 1, s) or f(i - 1, s - x)
     return dp[target]
 ```
+
+Shorter form you will often see: `for s in range(target, x - 1, -1)` — the `if s >= x` moved into where the range stops.
 
 The recursion also explains the direction rule. 0/1 calls `f(i − 1, s − x)` (old row → loop downward).
 Unbounded calls `f(i, s − x)` (same item again, same row → loop upward, so the new value is used).
@@ -387,7 +392,19 @@ Reading the loop order off the calls:
 * calls `f(i − 1)`, `f(i − 2)` … → loop `i` **upward**.
 * calls `f(i + 1)` (state = "from `i` onward") → loop `i` **downward**.
 * calls `f(l, k)`, `f(k, r)` → loop by **interval length**.
-* `f(i, …)` only calls `f(i − 1, …)` → keep one or two rows instead of the whole table (the space optimisation).
+
+**Saving space (one row instead of the full table).** If `f(i, …)` only calls `f(i, …)` and `f(i − 1, …)`, keep one
+array and overwrite it in place: while you sweep, the cells already visited hold row `i` (new), the rest still hold row `i − 1` (old).
+
+Rules to avoid mistakes:
+
+* For each call in the recursion, ask: does it read the **previous row** (`f(i − 1, …)`) or the **same row** (`f(i, …)`)?
+* Previous row at a smaller index (0/1 knapsack `f(i − 1, s − x)`) → that cell must still be old → loop **downward**.
+* Same row at a smaller index (unbounded `f(i, s − x)`, Unique Paths `f(r, c − 1)`) → that cell must already be new → loop **upward**.
+* If the recursion needs both the old and the new value of the same cell (LCS reads `f(i − 1, j − 1)` and `f(i, j − 1)`),
+  one row can't hold both — keep two rows (`prev`, `cur`) instead.
+* When unsure, write the full 2-D table first (it is the recursion copied line by line) and compress only after it passes.
+* Check that the range still includes the answer cell (`range(target, -1, -1)`, not `range(target)`).
 
 LCS side by side:
 
