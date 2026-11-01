@@ -92,6 +92,9 @@ If you can derive each of these from its invariant, every extension in these fil
 
 (06 and 18 are "toolbox" files — read them once, revisit when a problem points there.)
 
+[19](19-recursion-time-complexity.md) — how to find the time complexity of a recursive function: write `T(n)` from
+the code, then solve it (unrolling, recursion tree, master theorem, memo = states × work). Read it alongside 08, 15 and 16.
+
 ## Conventions
 
 * Python 3, as on your Notion page. `heapq`, `deque`, `bisect`, `Counter`, `defaultdict` are assumed imported.
