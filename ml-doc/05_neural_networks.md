@@ -113,7 +113,7 @@ $$\delta_j=\frac{\partial E_n}{\partial a_j}=\sum_k\frac{\partial E_n}{\partial 
 2. $\delta_k=y_k-t_k$ for outputs.
 3. **Backward pass:** $\delta_j=h'(a_j)\sum_kw_{kj}\delta_k$, layer by layer toward the input.
 4. Gradients: $\partial E_n/\partial w_{ji}=\delta_jz_i$. Update $w_{ji}\leftarrow w_{ji}-\eta\,\delta_jz_i$.
-Cost: $O(\#\text{weights})$, same as a forward pass; naive finite differences would cost $O(\#\text{weights}^2)$.
+Cost: $O(\text{number of weights})$, same as a forward pass; naive finite differences would cost $O((\text{number of weights})^2)$.
 
 **Example: 2-layer regression net with tanh hidden units** (Bishop 5.3.2):
 $h'(a)=1-\tanh^2(a)=1-z_j^2$, so
