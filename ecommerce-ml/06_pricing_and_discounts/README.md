@@ -84,7 +84,7 @@ A pricing model is good when it moves the margin–growth frontier outward, not 
 ## 4. Models
 
 ### 4.1 Baseline
-**Naive log-log regression** $\log q = a + \theta \log p + \varepsilon$ on historical data, optionally with category fixed effects. Under constant elasticity, $\theta$ is the slope. It is biased whenever price responds to demand shocks in $\varepsilon$: $\operatorname{plim}\hat\theta = \theta + \dfrac{\operatorname{Cov}(\log p, \varepsilon)}{\operatorname{Var}(\log p)}$, and with demand-chasing prices the covariance is positive, which pushes $\hat\theta$ toward zero or past it. Adding linear controls helps only if the confounding is linear in them.
+**Naive log-log regression** $\log q = a + \theta \log p + \varepsilon$ on historical data, optionally with category fixed effects. Under constant elasticity, $\theta$ is the slope. It is biased whenever price responds to demand shocks in $\varepsilon$: $\mathrm{plim}\hat\theta = \theta + \dfrac{\mathrm{Cov}(\log p, \varepsilon)}{\mathrm{Var}(\log p)}$, and with demand-chasing prices the covariance is positive, which pushes $\hat\theta$ toward zero or past it. Adding linear controls helps only if the confounding is linear in them.
 
 ### 4.2 Current industry approach
 
@@ -105,7 +105,7 @@ Two ingredients make this valid with flexible ML nuisances:
 1. **Neyman orthogonality.** The score $\psi = (\tilde Y - \theta \tilde D)\tilde D$ has zero derivative with respect to the nuisances at the truth. Errors in $\hat\ell$ and $\hat m$ enter the bias only as a **product** of their errors, so each can converge as slowly as $n^{-1/4}$ and $\hat\theta$ is still $\sqrt n$-consistent and asymptotically normal.
 2. **Cross-fitting.** Split the data into K folds. Fit $\hat\ell, \hat m$ on K−1 folds and residualise the held-out fold, so no row is residualised by a model that memorised it. Without this, overfitted nuisances soak up the treatment signal.
 
-Standard error from the score: $\widehat{\operatorname{Var}}(\hat\theta) = \dfrac{\frac1n\sum \psi_i^2}{\big(\frac1n\sum \tilde D_i^2\big)^2 \, n}$.
+Standard error from the score: $\widehat{\mathrm{Var}}(\hat\theta) = \dfrac{\frac1n\sum \psi_i^2}{\big(\frac1n\sum \tilde D_i^2\big)^2 \, n}$.
 
 ```
 assign each row to one of K folds
@@ -278,7 +278,7 @@ Causal estimates have no ground truth in real data, so offline checks are indire
 ## 9. Interview questions
 
 **1. You regress log sales on log price and get a positive elasticity. What happened?**
-Endogeneity. Prices are raised when demand is expected to be high (festive days, traffic peaks), so price and the demand shock are positively correlated. The OLS slope is $\theta + \operatorname{Cov}(\log p, \varepsilon)/\operatorname{Var}(\log p)$. Fix it with randomized price tests, an instrument, or DML with the confounders that drove the pricing decisions.
+Endogeneity. Prices are raised when demand is expected to be high (festive days, traffic peaks), so price and the demand shock are positively correlated. The OLS slope is $\theta + \mathrm{Cov}(\log p, \varepsilon)/\mathrm{Var}(\log p)$. Fix it with randomized price tests, an instrument, or DML with the confounders that drove the pricing decisions.
 
 **2. Explain double machine learning in two minutes.**
 Model $Y = \theta D + g(X) + \varepsilon$. Predict $Y$ from $X$ and $D$ from $X$ with any ML model, out of fold. Regress the $Y$ residuals on the $D$ residuals, and the slope is $\theta$. The orthogonal score makes the estimate insensitive to first-order nuisance errors, and cross-fitting removes overfitting bias, so you get a $\sqrt n$ estimate with a valid standard error even with GBDT nuisances.

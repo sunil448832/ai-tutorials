@@ -72,7 +72,7 @@ If the weights match the pre-period path well over many weeks, they also match t
 
 **CUPED / regression adjustment** (Deng et al., 2013). With $X$ the pre-period outcome of the same unit:
 
-$$Y^{cv} = Y - \theta (X - \bar X), \qquad \theta = \frac{\operatorname{Cov}(Y, X)}{\operatorname{Var}(X)}, \qquad \operatorname{Var}(Y^{cv}) = \operatorname{Var}(Y)(1 - \rho^2)$$
+$$Y^{cv} = Y - \theta (X - \bar X), \qquad \theta = \frac{\mathrm{Cov}(Y, X)}{\mathrm{Var}(X)}, \qquad \mathrm{Var}(Y^{cv}) = \mathrm{Var}(Y)(1 - \rho^2)$$
 
 The estimate stays unbiased because $X$ is measured before assignment. With $\rho = 0.93$, the variance falls by 87%. DiD on logs is the special case $\theta = 1$; CUPED picks the $\theta$ that minimises variance.
 
@@ -363,7 +363,7 @@ $\text{DEFF} = 1 + (m-1)\rho_{ICC}$ for $m$ outlets per cluster. It is the facto
 Use pre-period sales: CUPED or regression adjustment, and stratified or paired randomisation on the same variable. Town sales are very stable, so $1-\rho^2$ can be 0.1–0.2, cutting the towns needed by 5–10×. Also use a longer read window, a less noisy metric (value per outlet, winsorised), and a one-sided test if only a positive effect leads to action.
 
 **5. Explain CUPED. Why is it unbiased?**
-Replace $Y$ with $Y - \theta(X - \bar X)$, where $X$ is the same metric before the test and $\theta = \operatorname{Cov}(Y,X)/\operatorname{Var}(X)$. Because $X$ was measured before randomisation, it has the same distribution in both arms, so the adjustment changes the variance but not the expected difference. The variance falls by the factor $1-\rho^2$. DiD on logs is CUPED with $\theta = 1$.
+Replace $Y$ with $Y - \theta(X - \bar X)$, where $X$ is the same metric before the test and $\theta = \mathrm{Cov}(Y,X)/\mathrm{Var}(X)$. Because $X$ was measured before randomisation, it has the same distribution in both arms, so the adjustment changes the variance but not the expected difference. The variance falls by the factor $1-\rho^2$. DiD on logs is CUPED with $\theta = 1$.
 
 **6. When would you use synthetic control instead of DiD?**
 When there are few treated units (one state, a handful of towns), the treatment was not randomised, and you have a long pre-period. DiD assumes treated and control would have moved in parallel; synthetic control finds weights that make that true in the pre-period. Check the pre-period fit and use placebo tests for inference.

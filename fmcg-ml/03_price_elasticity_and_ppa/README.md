@@ -53,7 +53,7 @@ where $p$ is the average selling price, $\text{promo}$ flags display / feature s
 
 **Why naive log-log is biased.** Drop the controls and regress $\log q_i$ on $\log p_i$ alone. The slope picks up every omitted driver that moves with price:
 
-$$\operatorname{plim}\hat\varepsilon^{\text{naive}}_{ii} = \varepsilon_{ii} + \beta_i \frac{\operatorname{Cov}(\log p_i, \text{promo}_i)}{\operatorname{Var}(\log p_i)} + \delta_i \frac{\operatorname{Cov}(\log p_i, \log \text{WD}_i)}{\operatorname{Var}(\log p_i)} + \sum_{j\neq i} \varepsilon_{ij} \frac{\operatorname{Cov}(\log p_i, \log p_j)}{\operatorname{Var}(\log p_i)} + \dots$$
+$$\mathrm{plim}\hat\varepsilon^{\text{naive}}_{ii} = \varepsilon_{ii} + \beta_i \frac{\mathrm{Cov}(\log p_i, \text{promo}_i)}{\mathrm{Var}(\log p_i)} + \delta_i \frac{\mathrm{Cov}(\log p_i, \log \text{WD}_i)}{\mathrm{Var}(\log p_i)} + \sum_{j\neq i} \varepsilon_{ij} \frac{\mathrm{Cov}(\log p_i, \log p_j)}{\mathrm{Var}(\log p_i)} + \dots$$
 
 1. **Promotions.** Price cuts come with display, end-caps and feature ads, and promos cluster in Diwali weeks. Covariance of price and promo is strongly negative, $\beta > 0$, so the naive elasticity is **too negative**: the display and festive lift is credited to the price cut.
 2. **Distribution growth.** Over time list prices rise (inflation) while the sales force adds outlets. Covariance is positive, $\delta > 0$, so the elasticity is **pulled toward zero**.

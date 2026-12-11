@@ -53,9 +53,9 @@ Lloyd's algorithm alternates "assign each outlet to its nearest centre" and "mov
 
 **Next-best SKU (unit: outlet × SKU).** Let $n_{os}$ be the number of months outlet $o$ ordered SKU $s$ in the history window and $r_{os} = \log(1 + n_{os})$. For each outlet, score every SKU it has **never** ordered and recommend the top $K$. Two neighbourhood scores:
 
-$$\text{user-kNN:}\quad \hat r_{os} = \frac{\sum_{o' \in N_K(o)} \operatorname{sim}(o, o')\ \mathbb{1}[n_{o's} > 0]}{\sum_{o' \in N_K(o)} \operatorname{sim}(o, o')}, \qquad \operatorname{sim}(o, o') = \frac{r_o^\top r_{o'}}{\lVert r_o\rVert\,\lVert r_{o'}\rVert}$$
+$$\text{user-kNN:}\quad \hat r_{os} = \frac{\sum_{o' \in N_K(o)} \mathrm{sim}(o, o')\ \mathbb{1}[n_{o's} > 0]}{\sum_{o' \in N_K(o)} \mathrm{sim}(o, o')}, \qquad \mathrm{sim}(o, o') = \frac{r_o^\top r_{o'}}{\lVert r_o\rVert\,\lVert r_{o'}\rVert}$$
 
-$$\text{item-item:}\quad \hat r_{os} = \sum_{s'} r_{os'}\ \operatorname{sim}(s', s)$$
+$$\text{item-item:}\quad \hat r_{os} = \sum_{s'} r_{os'}\ \mathrm{sim}(s', s)$$
 
 where $N_K(o)$ is the $K$ most similar outlets. The target is a future order of a new line. Score with **hit rate@K**: the share of outlets for which at least one of the $K$ recommended SKUs was ordered for the first time in the next 3 months. Precision@K and recall@K complete the picture.
 

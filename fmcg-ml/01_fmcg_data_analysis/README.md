@@ -73,6 +73,51 @@ $$\underbrace{(Q_1 - Q_0)\,\bar p_0}_{\text{volume}} \;+\; \underbrace{Q_1\Big(\
 
 Volume is "same mix, same prices, more tonnes". Mix is "the tonnes moved to SKUs that are more expensive per tonne". Price is "the same SKUs cost more per tonne".
 
+<details>
+<summary><b>Worked example: PVM step by step</b> (click to expand)</summary>
+
+The formula walks from last year's value to this year's in three steps, changing **one thing at a time**. Each step's change in ₹ is one term. Two SKUs, in kg to keep the numbers small:
+
+| SKU | LY kg | LY ₹/kg | LY value | TY kg | TY ₹/kg | TY value |
+|---|---|---|---|---|---|---|
+| A: GlowSoap (regular) | 80 | 400 | 32,000 | 75 | 420 | 31,500 |
+| B: GlowSoap Premium | 20 | 600 | 12,000 | 35 | 630 | 22,050 |
+| **Total** | $Q_0 = 100$ | | $V_0 = 44{,}000$ | $Q_1 = 110$ | | $V_1 = 53{,}550$ |
+
+Value rose ₹9,550 (+21.7%). Three things changed at once: more kg in total (100 → 110), a shift toward Premium (its share went from 20% to 32%), and +5% on both prices. Last year's average price is $\bar p_0 = 44{,}000 / 100 = ₹440$ per kg.
+
+```
+ ₹44,000  ──volume──►  ₹48,400  ──mix──►  ₹51,000  ──price──►  ₹53,550
+ last year            TY kg, LY mix,     TY kg, TY mix,     this year
+ (actual)             LY prices          LY prices          (actual)
+           +4,400                +2,600              +2,550
+```
+
+1. **Volume, $(Q_1 - Q_0)\,\bar p_0$.** *If we had only sold more kg, with last year's mix and prices?* We sold 10 extra kg, and an average kg was worth ₹440, so 10 × 440 = **+₹4,400**.
+2. **Mix, $Q_1\big(\sum_i s_{1i}\,p_{0i} - \bar p_0\big)$.** *Same 110 kg, same old prices, but more of it was Premium?*
+   - The inner sum is this year's shares at last year's prices: 68.2% × 400 + 31.8% × 600 = ₹463.64 per kg, which is ₹23.64 above $\bar p_0$.
+   - Multiply by $Q_1$: 110 × 23.64 = **+₹2,600**.
+   - Equivalently, the TY kg at LY prices are worth 75×400 + 35×600 = ₹51,000, while 110 kg at the LY mix would be worth 110 × 440 = ₹48,400.
+3. **Price, $\sum_i q_{1i}\,(p_{1i} - p_{0i})$.** *For the soap actually sold this year, how much more per kg?* For A, 75 × 20 = 1,500. For B, 35 × 30 = 1,050. Total **+₹2,550**. Each SKU is compared with itself, so shifts between SKUs can't leak into price.
+
+| Cause | ₹ | % of LY |
+|---|---|---|
+| Volume (more kg) | +4,400 | +10.0% |
+| Mix (shift to Premium) | +2,600 | +5.9% |
+| Price (both pricier) | +2,550 | +5.8% |
+| **Total** | **+9,550** | **+21.7%** |
+
+The pieces add up exactly to $V_1 - V_0$, and each points to a different decision:
+- **Volume** means more soap reached homes, which is healthy.
+- **Mix** means shoppers traded up. That's good for margin, but check that regular-soap buyers aren't leaving.
+- **Price** is the fragile kind: with falling volume it hides lost shoppers behind a rising ₹ number.
+
+Think of a café whose revenue went up. The three questions are whether more cups sold (volume), whether more people picked the large instead of the small (mix), or whether the menu prices went up (price).
+
+Measuring volume in kg or tonnes, not packs, matters here. If a 100g bar and a 50g bar each count as "1 pack", a shift from big to small bars looks like flat volume even though less soap was sold. The script's Part 2 shows that gap: the bridge in packs vs the bridge in tonnes.
+
+</details>
+
 **Grammage vs list price.** Price per tonne is pack price over pack size, $p_i = P_i / w_i$, so $\Delta \ln p_i = \Delta \ln P_i - \Delta \ln w_i$. Splitting each SKU's price effect in proportion to these two log terms separates "we raised the list price" from "we cut the grams". This is the pack-size part of the bridge.
 
 **Unit of analysis.** Pick the grain where the definitions are clean. PVM at SKU grain (prices are set per SKU). KPI tree at outlet × month (that is where a bill happens). Share at category × channel × region × audit period. Never compare a quarter with a month, or a fiscal quarter with a calendar quarter.

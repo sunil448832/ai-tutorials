@@ -68,9 +68,9 @@ $$\min \sum c_{lk} x_{lkt} + c^{OT} o_{lt} + c^{F}_{pd} y_{pdkt} + h_k I_{dkt} +
 
 subject to line hours $\sum_k x_{lkt}/\rho_{lk} \le H_l - \text{changeover}_l + o_{lt}$, $0 \le o_{lt} \le O_l$; plant flow $\sum_{l \in p} x_{lkt} = \sum_d y_{pdkt}$; depot balance $I_{dk,t-1} + \sum_p y_{pdkt} + u_{dkt} - I_{dkt} = D_{dkt}$; and a safety stock floor $I_{dkt} \ge SS_{dk}$. The dual value (shadow price) of each capacity row is the value of one more line-hour in that week.
 
-**Bullwhip (unit: echelon).** The bullwhip ratio at an echelon is $\operatorname{Var}(\text{orders it places}) / \operatorname{Var}(\text{consumer demand})$. For an order-up-to policy with a $p$-period moving-average forecast and lead time plus review $L$, Chen et al. (2000) show
+**Bullwhip (unit: echelon).** The bullwhip ratio at an echelon is $\mathrm{Var}(\text{orders it places}) / \mathrm{Var}(\text{consumer demand})$. For an order-up-to policy with a $p$-period moving-average forecast and lead time plus review $L$, Chen et al. (2000) show
 
-$$\frac{\operatorname{Var}(q)}{\operatorname{Var}(D)} \ge 1 + \frac{2L}{p} + \frac{2L^2}{p^2},$$
+$$\frac{\mathrm{Var}(q)}{\mathrm{Var}(D)} \ge 1 + \frac{2L}{p} + \frac{2L^2}{p^2},$$
 
 and the ratios multiply up the chain when each echelon forecasts from the orders of the one below.
 
@@ -294,7 +294,7 @@ Total runtime 0.5 s
 | Newsvendor | expected profit, leftover %, stock-out probability | back-test on past festive seasons using the forecast made at order time, not the final one |
 | Policies | service vs working capital frontier | simulate on bootstrapped or historical demand with lost sales, case packs and truck minimums |
 | Production plan | cost, service, feasibility | re-run past months with actual demand; compare with what was actually done; check line utilisation and overtime realism |
-| Bullwhip | variance ratios per echelon | $\operatorname{Var}$(orders) / $\operatorname{Var}$(secondary) and $\operatorname{Var}$(production) / $\operatorname{Var}$(secondary), monthly and by quarter-end vs other weeks |
+| Bullwhip | variance ratios per echelon | $\mathrm{Var}$(orders) / $\mathrm{Var}$(secondary) and $\mathrm{Var}$(production) / $\mathrm{Var}$(secondary), monthly and by quarter-end vs other weeks |
 
 ### 6.2 In market
 - **Pilot a stock-norm change in a few depots or distributors.** Compare fill rate, stock-out days, inventory days and write-offs against similar depots over 2–3 months (matched comparison or difference-in-differences; [../../ml-coding/15_ab_testing/](../../ml-coding/15_ab_testing/) covers the basics).

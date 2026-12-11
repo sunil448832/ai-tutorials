@@ -49,6 +49,20 @@ Under-forecasting loses sales and shelf space. Over-forecasting ties up cash and
 
 **Task.** For each SKU $i$, depot $d$ and forecast origin $T$, predict demand $y_{i,d,T+h}$ for the weeks or months ahead. In FMCG the forecast is judged **at a lag**: the lag-$h$ forecast for week $t$ is the one made at $t-h$. The S&OP freeze sets the lag that matters, so the demo uses lag 4 (forecast made 4 weeks before the week happens).
 
+**Reading lags.** Lag is counted per target period: lag = target period − origin. Every planning cycle produces a forecast for the whole horizon, so each target gets forecast several times, once at each lag. Monthly example:
+
+| Origin ↓ / Target → | Jan | Feb | Mar |
+|---|---|---|---|
+| Oct | lag 3 | lag 4 | lag 5 |
+| Nov | lag 2 | **lag 3** | lag 4 |
+| Dec | lag 1 | lag 2 | **lag 3** |
+
+Reading across a row gives one cycle's plan: in October you forecast Jan–Jul using only data up to October. Fixing a lag means reading one diagonal. For lag 3, each month is scored on the forecast made 3 months before it (Oct→Jan, Nov→Feb, Dec→Mar).
+
+*Analogy.* A bakery's flour supplier needs 3 months' notice. Each month the owner writes estimates for the next several months. Only the month 3 ahead goes in ink, because that order is placed today. The later months stay in pencil and get rewritten next month with newer sales. In October, Jan is inked and Feb is a pencil guess (110 bags). In November, a wedding order arrives and Feb is inked at 130. At year end you judge the owner on the inked numbers, which bought the flour, not on the October pencil guess for Feb, which nobody acted on. That is lag-3 accuracy. The ink is the frozen S&OP window, the pencil is the provisional part of the plan, and the lag to score is the gap between making a forecast and locking the decision it drives. Decisions with longer lead times (imported materials, capacity, seasonal builds) commit further ahead, so they are also scored at longer lags (see the table below).
+
+*What this means for features.* At lag 4, the forecast for week $t$ is made at $t-4$. Weeks $t-3 \dots t-1$ have not happened yet, so every input must come from week $t-4$ or earlier. This is why the scale $s$ below uses weeks $t-15 \dots t-4$. A backtest recreates this by rolling the origin forward one period at a time and keeping only the lag-$h$ forecast from each origin.
+
 **Grain and horizon depend on the decision:**
 
 | Decision | Grain | Horizon | Lag that matters |
@@ -112,7 +126,7 @@ where $s_{i,d,t}$ is the recent "clean" level of the series (mean sales over wee
 #### 4.2.1 One global model over all series
 Since the M5 competition (Makridakis et al., 2022), the default is one model trained on every SKU × location series, usually LightGBM with a Poisson or Tweedie objective. It learns promo, price and festival effects from hundreds of series at once, which no single series has enough history for. The demo uses a Poisson GLM instead of trees so you can read the coefficients and check them against the truth. It is fitted by Newton / IRLS with a ridge penalty $\lambda$:
 
-$$\boldsymbol\beta \leftarrow \boldsymbol\beta + (X^\top W X + \lambda I)^{-1}\big(X^\top(\mathbf y - \boldsymbol\mu) - \lambda\boldsymbol\beta\big), \qquad W = \operatorname{diag}(\boldsymbol\mu)$$
+$$\boldsymbol\beta \leftarrow \boldsymbol\beta + (X^\top W X + \lambda I)^{-1}\big(X^\top(\mathbf y - \boldsymbol\mu) - \lambda\boldsymbol\beta\big), \qquad W = \mathrm{diag}(\boldsymbol\mu)$$
 
 Two details make a global model work:
 - **Scale offset on clean weeks.** Divide out the series level so the model learns multiplicative effects. Compute the level on weeks without promos, festivals or stock-outs, or the level itself carries last month's promo.
@@ -139,7 +153,7 @@ so the forecast decays when a pack is being phased out. In a modern stack, inter
 Stack the forecasts of all levels (total, category, depot, SKU, SKU × depot) in $\hat{\mathbf y}$ and let $S$ be the summing matrix from the bottom level to all levels. Any reconciled forecast is $\tilde{\mathbf y} = S P \hat{\mathbf y}$:
 - **Bottom-up:** $P$ selects the bottom level. Coherent, but the total inherits every bottom error.
 - **Top-down:** forecast the total and split by historical shares. Loses SKU-level promos.
-- **MinT** (Wickramasuriya et al., 2019): $P = (S^\top W^{-1} S)^{-1} S^\top W^{-1}$, with $W$ the covariance of base-forecast errors. With 123 series and a few dozen weeks of errors, $W$ must be shrunk: **MinT-shrink** uses $\hat W = \lambda \operatorname{diag}(\hat W_s) + (1-\lambda)\hat W_s$, with $\lambda$ chosen by the Schäfer–Strimmer (2005) formula.
+- **MinT** (Wickramasuriya et al., 2019): $P = (S^\top W^{-1} S)^{-1} S^\top W^{-1}$, with $W$ the covariance of base-forecast errors. With 123 series and a few dozen weeks of errors, $W$ must be shrunk: **MinT-shrink** uses $\hat W = \lambda \mathrm{diag}(\hat W_s) + (1-\lambda)\hat W_s$, with $\lambda$ chosen by the Schäfer–Strimmer (2005) formula.
 
 MinT gains most when different levels carry different information, for example a weak SKU × depot forecast and a good brand-level one. With a strong global bottom model, bottom-up is hard to beat and MinT mostly buys coherence (Section 5).
 
